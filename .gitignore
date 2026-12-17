@@ -1,0 +1,55 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data, imagery, and large geospatial artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+*.tif
+*.tiff
+*.geotiff
+*.jp2
+*.png
+*.jpg
+*.jpeg
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.gpkg
+*.fgb
+*.parquet
+
+# Model checkpoints and run outputs
+checkpoints/
+outputs/
+runs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Environment and IDE
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/

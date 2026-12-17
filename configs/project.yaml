@@ -1,0 +1,30 @@
+project:
+  name: multi-hazard-uav-xai-logistics
+  random_seed: 42
+
+paths:
+  data_root: data
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  manifests_dir: data/manifests
+  outputs_dir: outputs
+
+compute_split:
+  local_workstation:
+    device: cpu
+    notes: "Indexing, vector fusion, TPS alignment, OSMnx pruning, MILP/ALNS, SHAP, dashboard"
+  cloud_gpu:
+    notes: "Backbone training/fine-tuning, MC-Dropout, tiled orthomosaic inference"
+
+imagery:
+  tile_size_px: 512
+  tile_overlap_px: 64
+  gsd_buckets_cm:
+    fine: [2.0, 5.0]
+    medium: [5.0, 10.0]
+    coarse: [10.0, 20.0]
+
+dashboard:
+  reference_basemap_name: "Esri World Imagery (Visual Cross-Check Only)"
+  reference_xyz_url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
