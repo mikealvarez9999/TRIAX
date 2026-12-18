@@ -5,7 +5,11 @@ from pathlib import Path
 import geopandas as gpd
 from shapely.geometry import box
 
-from georeg.fetchers import bbox_to_quadkeys, load_google_open_buildings_file
+from georeg.fetchers import (
+    bbox_to_quadkeys,
+    fetch_google_open_buildings,
+    load_google_open_buildings_file,
+)
 from georeg.vector_fusion import (
     FusionConfig,
     compute_coverage_ablation,
@@ -90,3 +94,34 @@ def test_quadkey_and_google_csv_loader(tmp_path: Path) -> None:
     gdf = load_google_open_buildings_file(csv_path, bounds_wgs84=(90.38, 23.78, 90.41, 23.81), min_confidence=0.65)
     assert len(gdf) == 1
     assert float(gdf.iloc[0]["confidence"]) == 0.82
+
+
+def test_fetch_google_open_buildings_chunked_no_auth(tmp_path: Path) -> None:
+    """Verify chunked no-auth Google Open Buildings v3 fetcher filters bbox and confidence."""
+    import gzip
+
+    gz_path = tmp_path / "009_buildings.csv.gz"
+    csv_body = (
+        "latitude,longitude,area_in_meters,confidence,geometry,full_plus_code\n"
+        '23.79005,90.39005,100.0,0.88,"POLYGON ((90.39 23.79, 90.3901 23.79, 90.3901 23.7901, 90.39 23.7901, 90.39 23.79))",abc\n'
+        '23.79005,90.39005,80.0,0.40,"POLYGON ((90.39 23.79, 90.3901 23.79, 90.3901 23.7901, 90.39 23.7901, 90.39 23.79))",def\n'
+        '25.00000,91.00000,90.0,0.95,"POLYGON ((91.00 25.00, 91.0001 25.00, 91.0001 25.0001, 91.00 25.0001, 91.00 25.00))",ghi\n'
+    )
+    with gzip.open(gz_path, "wt", encoding="utf-8") as f:
+        f.write(csv_body)
+
+    tiles_gdf = gpd.GeoDataFrame(
+        {"tile_id": ["009"], "tile_url": [str(gz_path)], "geometry": [box(90.0, 23.0, 92.0, 26.0)]},
+        crs="EPSG:4326",
+    )
+    tiles_path = tmp_path / "tiles.geojson"
+    tiles_gdf.to_file(tiles_path, driver="GeoJSON")
+
+    res = fetch_google_open_buildings(
+        bounds_wgs84=(90.38, 23.78, 90.41, 23.81),
+        min_confidence=0.65,
+        tiles_geojson_path=tiles_path,
+        chunksize=2,
+    )
+    assert len(res) == 1
+    assert float(res.iloc[0]["confidence"]) == 0.88

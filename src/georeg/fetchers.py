@@ -14,6 +14,7 @@ from shapely import wkt
 from shapely.geometry import box, shape
 
 MS_LINKS_URL = "https://minedbuildings.z5.web.core.windows.net/global-buildings/dataset-links.csv"
+GOOGLE_OB_TILES_URL = "https://openbuildings-public-dot-gweb-research.uw.r.appspot.com/public/tiles.geojson"
 
 
 def fetch_osm_vectors(
@@ -133,3 +134,53 @@ def load_google_open_buildings_file(
     if bounds_wgs84 is not None and len(gdf) > 0:
         gdf = gdf[gdf.intersects(box(*bounds_wgs84))].copy()
     return gdf.reset_index(drop=True)
+
+
+def fetch_google_open_buildings(
+    bounds_wgs84: tuple[float, float, float, float],
+    min_confidence: float = 0.65,
+    tiles_geojson_path: Path | None = None,
+    chunksize: int = 250_000,
+) -> gpd.GeoDataFrame:
+    """Fetch Google Open Buildings v3 (no-auth) via public S2 level-4 CSV.gz tiles.
+
+    Streams matching S2 tiles in chunks and filters by lat/lon bounds + confidence
+    to keep memory usage low.
+    """
+    tiles_src: str | Path = (
+        tiles_geojson_path if (tiles_geojson_path and tiles_geojson_path.exists()) else GOOGLE_OB_TILES_URL
+    )
+    tiles_gdf = gpd.read_file(tiles_src)
+    aoi_box = box(*bounds_wgs84)
+    matched = tiles_gdf[tiles_gdf.intersects(aoi_box)]
+    if len(matched) == 0:
+        return gpd.GeoDataFrame(columns=["confidence", "geometry"], geometry="geometry", crs="EPSG:4326")
+
+    minx, miny, maxx, maxy = bounds_wgs84
+    parts: list[pd.DataFrame] = []
+    for tile_url in matched["tile_url"].dropna().unique():
+        for chunk in pd.read_csv(tile_url, compression="gzip", chunksize=chunksize):
+            if "latitude" in chunk.columns and "longitude" in chunk.columns:
+                mask = (
+                    (chunk["longitude"] >= minx - 0.01)
+                    & (chunk["longitude"] <= maxx + 0.01)
+                    & (chunk["latitude"] >= miny - 0.01)
+                    & (chunk["latitude"] <= maxy + 0.01)
+                )
+                chunk = chunk[mask]
+            if len(chunk) == 0:
+                continue
+            if "confidence" in chunk.columns:
+                chunk = chunk[pd.to_numeric(chunk["confidence"], errors="coerce").fillna(0.0) >= min_confidence]
+            if len(chunk) > 0:
+                parts.append(chunk)
+
+    if not parts:
+        return gpd.GeoDataFrame(columns=["confidence", "geometry"], geometry="geometry", crs="EPSG:4326")
+
+    df = pd.concat(parts, ignore_index=True)
+    geom_col = "geometry" if "geometry" in df.columns else "wkt"
+    df["geometry"] = df[geom_col].apply(wkt.loads)
+    gdf = gpd.GeoDataFrame(df[["confidence", "geometry"]], geometry="geometry", crs="EPSG:4326")
+    gdf = gdf[gdf.intersects(aoi_box)].reset_index(drop=True)
+    return gdf
