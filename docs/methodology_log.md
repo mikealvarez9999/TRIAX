@@ -117,3 +117,15 @@
 - **Verification Results:**
   - `.venv/bin/pytest -v`: **33/33 passed**.
   - `.venv/bin/ruff check src tests`: **All checks passed**.
+
+### Step 1.2: Road-Intersection-Anchored Piecewise Non-Rigid Registration
+
+- **Status:** Completed Locally & Unit-Tested (2026-12-18); ready for `CRASAR-U-DROIDs` & `OAM` benchmarking in Step 1.3
+- **Procedures Executed:**
+  - Implemented road-junction and bearing-descriptor extraction in [junctions.py](../src/georeg/junctions.py) (`extract_vector_junctions()` with `unary_union` noding, and `extract_mask_junctions()` via `skimage.morphology.skeletonize` + 8-connected branch points + outer-ring angle clustering).
+  - Implemented topology + local-smoothness matcher in [matcher.py](../src/georeg/matcher.py) (`match_junctions()` combining spatial proximity, degree compatibility, cyclic bearing distance, Hungarian assignment, and local neighborhood median displacement consistency; plus `match_building_cluster_anchors()` rural fallback).
+  - Implemented regularized Thin-Plate Spline warping, global baselines, and Tier-1 XAI confidence in [tps_alignment.py](../src/georeg/tps_alignment.py) (`fit_tps_warp()` via `scipy.interpolate.RBFInterpolator`, `fit_global_affine_warp()`, `fit_global_homography_warp()`, `compute_alignment_confidence()` producing `u_align`, and `warp_geodataframe()`).
+  - Added unit tests in [test_junctions.py](../tests/test_junctions.py), [test_matcher.py](../tests/test_matcher.py), and [test_tps_alignment.py](../tests/test_tps_alignment.py) (proving piecewise TPS achieves `< 0.5 m` RMSE and `< 0.25x` global homography error under simulated non-uniform distortion).
+- **Verification Results:**
+  - `.venv/bin/pytest -q`: **39/39 passed**.
+  - `.venv/bin/ruff check src tests`: **All checks passed**.
