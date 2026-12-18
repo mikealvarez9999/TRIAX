@@ -3,10 +3,11 @@ requires = ["hatchling>=1.24.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "multi-hazard-uav-xai-logistics"
+name = "triax"
 version = "0.1.0"
-description = "Multi-hazard post-disaster UAV damage analysis, uncertainty-calibrated XAI, and dynamic road-aware resource allocation."
+description = "TRIAX: Triage, Relief, and Interpretable Allocation with XAI for multi-hazard post-disaster UAV damage analysis and dynamic road-aware resource allocation."
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.12,<3.13"
 dependencies = [
     # Core geospatial & registration (src/georeg)

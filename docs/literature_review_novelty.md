@@ -1,4 +1,4 @@
-# Literature Review and Novelty Analysis: Multi-Hazard Post-Disaster Damage Analysis and XAI-Driven Resource Allocation Using Geotagged UAV Imagery
+# Literature Review and Novelty Analysis: TRIAX (Triage, Relief, and Interpretable Allocation with XAI) - Multi-Hazard Post-Disaster Damage Analysis and XAI-Driven Resource Allocation Using Geotagged UAV Imagery
 
 ## 1\. Literature Review by Project Angle
 

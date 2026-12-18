@@ -1,6 +1,6 @@
 # Methodology Execution & Verification Log
 
-**Project:** Multi-Hazard Post-Disaster Damage Analysis and Coupled Explainable AI (XAI) Resource Allocation Using Geotagged UAV Imagery  
+**Project:** TRIAX (Triage, Relief, and Interpretable Allocation with XAI): Multi-Hazard Post-Disaster Damage Analysis and Coupled Explainable AI (XAI) Resource Allocation Using Geotagged UAV Imagery  
 **Plan Reference:** [Methodology Plan](methodology_plan.md)  
 **Proposal Reference:** [Research Proposal](research_proposal.md)  
 **Literature & Novelty Reference:** [Literature Review & Novelty Analysis](literature_review_novelty.md)
@@ -140,3 +140,9 @@
   - Created Colab CPU runner notebook [01_phase1_vector_fusion_and_alignment_colab.ipynb](../notebooks/01_phase1_vector_fusion_and_alignment_colab.ipynb) for the `OAM` multi-source coverage ablation (`OSM-only` vs. `OSM+Google+MS`) and `CRASAR-U-DROIDs` alignment schema inspection.
 - **Pending Execution Outputs:**
   - Run [01_phase1_vector_fusion_and_alignment_colab.ipynb](../notebooks/01_phase1_vector_fusion_and_alignment_colab.ipynb) in Colab CPU to generate `phase1_coverage_ablation.csv` and inspect `CRASAR-U-DROIDs` adjustment JSON schema for full `7,880` building / `9,184` road evaluation.
+
+### Project Naming Decision (2026-12-18, Post-Step 1.3)
+
+- **Decision:** Formally named the project **TRIAX** (*Triage, Relief, and Interpretable Allocation with XAI*).
+- **Context & Rationale:** Up through Phase 0 and Step 1.3, the project was informally referred to as `GroundTruth` (and packaged in `pyproject.toml` / `configs/project.yaml` under the descriptive slug `multi-hazard-uav-xai-logistics`). At this exact stage (2026-12-18), we finalized the formal name **TRIAX** for the codebase, research report, and target paper. `GroundTruth` was retired to avoid terminology collisions with standard ML/remote-sensing "ground truth" labels and existing tools (such as AWS SageMaker Ground Truth), while **TRIAX** showed no direct collisions across arXiv, Google Scholar, GitHub, and PyPI in the UAV disaster-response and XAI domain.
+- **Files Updated:** [pyproject.toml](../pyproject.toml), [configs/project.yaml](../configs/project.yaml), [README.md](../README.md), [app.py](../src/dashboard/app.py), [research_proposal.md](research_proposal.md), [literature_review_novelty.md](literature_review_novelty.md), [methodology_plan.md](methodology_plan.md), and this log.

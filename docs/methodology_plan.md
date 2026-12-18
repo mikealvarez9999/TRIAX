@@ -1,5 +1,5 @@
 # Phase-by-Phase Research Methodology Plan
-**Project:** Multi-Hazard Post-Disaster Damage Analysis and Coupled Explainable AI (XAI) Resource Allocation Using Geotagged UAV Imagery  
+**Project:** TRIAX (Triage, Relief, and Interpretable Allocation with XAI): Multi-Hazard Post-Disaster Damage Analysis and Coupled Explainable AI (XAI) Resource Allocation Using Geotagged UAV Imagery  
 **Source Documents:**
 - [Research Proposal](file:///home/raiyan/Projects/Research/docs/research_proposal.md)
 - [Literature Review & Novelty Analysis](file:///home/raiyan/Projects/Research/docs/literature_review_novelty.md)

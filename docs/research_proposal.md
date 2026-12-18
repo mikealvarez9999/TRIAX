@@ -1,4 +1,4 @@
-# **Research Proposal: Multi-Hazard Post-Disaster Damage Analysis and Explainable AI-Driven Resource Allocation Using Geotagged UAV Imagery**
+# **Research Proposal: TRIAX (Triage, Relief, and Interpretable Allocation with XAI): Multi-Hazard Post-Disaster Damage Analysis and Explainable AI-Driven Resource Allocation Using Geotagged UAV Imagery**
 
 ## **1\. Abstract**
 
