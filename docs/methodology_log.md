@@ -92,4 +92,4 @@
   - [x] Step 0.3 unified ontology (`T0`-`T4`, `R0`-`R2`) implemented and source labels mapped
   - [x] Event-disjoint and geographically disjoint splits verified (`zero_event_overlap_verified: true`)
   - [x] Baseline dataset statistics generated and logged
-  - [ ] Phase 0 log accuracy reviewed and confirmed
+  - [x] Phase 0 log accuracy reviewed and confirmed
