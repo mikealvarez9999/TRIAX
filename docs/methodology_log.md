@@ -129,3 +129,14 @@
 - **Verification Results:**
   - `.venv/bin/pytest -q`: **39/39 passed**.
   - `.venv/bin/ruff check src tests`: **All checks passed**.
+
+### Step 1.3: Phase 1 Benchmarks & Ablations
+
+- **Status:** Benchmark Suite Implemented & Unit-Tested Locally (2026-12-18); ready for Colab CPU execution
+- **Procedures Executed:**
+  - Added no-auth chunked Google Open Buildings v3 S2-cell fetcher (`fetch_google_open_buildings()` via public `tiles.geojson` + streaming `.csv.gz` filtering) in [fetchers.py](../src/georeg/fetchers.py).
+  - Implemented quantitative alignment metrics and method comparison in [benchmarks.py](../src/georeg/benchmarks.py): `circular_variance()` (Manzini et al. formula), `polygon_iou()`, `evaluate_alignment()` (centroid offset mean/p95/RMSE in meters & pixels, Polygon IoU, Road-buffer IoU), and `compare_alignment_methods()` (`raw_unaligned`, `global_affine`, `global_homography`, `piecewise_tps` with wall-clock timing).
+  - Added unit tests in [test_georeg_benchmarks.py](../tests/test_georeg_benchmarks.py) and [test_vector_fusion.py](../tests/test_vector_fusion.py) (**42/42 pytest tests passing**, `ruff check` clean).
+  - Created Colab CPU runner notebook [01_phase1_vector_fusion_and_alignment_colab.ipynb](../notebooks/01_phase1_vector_fusion_and_alignment_colab.ipynb) for the `OAM` multi-source coverage ablation (`OSM-only` vs. `OSM+Google+MS`) and `CRASAR-U-DROIDs` alignment schema inspection.
+- **Pending Execution Outputs:**
+  - Run [01_phase1_vector_fusion_and_alignment_colab.ipynb](../notebooks/01_phase1_vector_fusion_and_alignment_colab.ipynb) in Colab CPU to generate `phase1_coverage_ablation.csv` and inspect `CRASAR-U-DROIDs` adjustment JSON schema for full `7,880` building / `9,184` road evaluation.
