@@ -93,3 +93,27 @@
   - [x] Event-disjoint and geographically disjoint splits verified (`zero_event_overlap_verified: true`)
   - [x] Baseline dataset statistics generated and logged
   - [x] Phase 0 log accuracy reviewed and confirmed
+
+---
+
+## Phase 1: Multi-Source Vector Fusion & Road-Anchored Non-Rigid Alignment (Novelty #1)
+
+**Phase Goal:** Eliminate the non-uniform sUAS alignment bottleneck proved by Manzini et al. (2025, 2026) and maximize structural footprint recall in unmapped South/Southeast Asian areas.
+
+### Step 1.1: Hierarchical Multi-Source Vector Fusion
+
+- **Status:** Completed Locally & Unit-Tested (2026-12-18); ready for full AOI execution on Colab CPU
+- **Procedures Executed:**
+  - Implemented hierarchical footprint deduplication and priority merging in [vector_fusion.py](../src/georeg/vector_fusion.py):
+    - Automatic local UTM CRS selection (`utm_crs_for_bounds`).
+    - Geometry validation/repair and confidence filtering (`google_min_confidence >= 0.65`, `min_area_m2 >= 4.0`).
+    - `STRtree` spatial intersection + Union-Find clustering merging pairs with `IoU > 0.30` or mutual containment `> 0.70`, prioritizing `OSM > Google Open Buildings v3 > Microsoft Footprints`.
+    - Provenance tracking (`primary_source`, `src_osm`, `src_google`, `src_ms`, `confidence`, `area_m2`) and `compute_coverage_ablation()`.
+  - Implemented AOI vector fetchers in [fetchers.py](../src/georeg/fetchers.py):
+    - `fetch_osm_vectors()` via `osmnx==2.2.0` (`building=*` and `highway=*`).
+    - `fetch_microsoft_footprints()` via Bing level-9 quadkey indexing against Microsoft's `dataset-links.csv`.
+    - `load_google_open_buildings_file()` for Parquet/GeoJSON/CSV(.gz) Google Open Buildings v3 layers.
+  - Added unit tests in [test_vector_fusion.py](../tests/test_vector_fusion.py).
+- **Verification Results:**
+  - `.venv/bin/pytest -v`: **33/33 passed**.
+  - `.venv/bin/ruff check src tests`: **All checks passed**.
